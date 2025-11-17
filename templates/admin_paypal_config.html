@@ -1,0 +1,78 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Configuración PayPal - Panel Admin{% endblock %}
+
+{% block admin_content %}
+<div class="admin-header">
+    <h1><i class="fab fa-paypal"></i> Configuración de PayPal</h1>
+    <a href="{{ url_for('admin_payments') }}" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Volver
+    </a>
+</div>
+
+<div class="config-info">
+    <p><i class="fas fa-info-circle"></i> Configura las credenciales de PayPal para habilitar pagos. Obtén tus credenciales desde el <a href="https://developer.paypal.com/dashboard" target="_blank">Dashboard de PayPal</a>.</p>
+</div>
+
+<div class="config-container">
+    <form method="POST" action="{{ url_for('admin_paypal_config') }}">
+        <div class="form-group">
+            <label for="client_id">Client ID <span class="required">*</span></label>
+            <input type="text" id="client_id" name="client_id" 
+                   value="{{ config.client_id or '' }}" 
+                   placeholder="Tu PayPal Client ID" class="form-control" required>
+            <small>Obtén tu Client ID desde el dashboard de PayPal</small>
+        </div>
+
+        <div class="form-group">
+            <label for="client_secret">Client Secret <span class="required">*</span></label>
+            <input type="password" id="client_secret" name="client_secret" 
+                   value="{{ config.client_secret or '' }}" 
+                   placeholder="Tu PayPal Client Secret" class="form-control" required>
+            <small>Mantén este valor en secreto</small>
+        </div>
+
+        <div class="form-group">
+            <label for="mode">Modo <span class="required">*</span></label>
+            <select id="mode" name="mode" class="form-control" required>
+                <option value="sandbox" {% if config.mode == 'sandbox' %}selected{% endif %}>Sandbox (Pruebas)</option>
+                <option value="live" {% if config.mode == 'live' %}selected{% endif %}>Live (Producción)</option>
+            </select>
+            <small>Usa "Sandbox" para pruebas y "Live" para producción</small>
+        </div>
+
+        <div class="form-group">
+            <label for="webhook_url">Webhook URL</label>
+            <input type="text" id="webhook_url" name="webhook_url" 
+                   value="{{ config.webhook_url or '' }}" 
+                   placeholder="https://greenmarketecuador4.onrender.com/paypal/webhook" class="form-control">
+            <small>URL para recibir notificaciones de PayPal</small>
+        </div>
+
+        <div class="form-group">
+            <label class="checkbox-label">
+                <input type="checkbox" name="enabled" {% if config.enabled %}checked{% endif %}>
+                Habilitar PayPal como método de pago
+            </label>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-large">
+                <i class="fas fa-save"></i> Guardar Configuración
+            </button>
+        </div>
+    </form>
+</div>
+
+<div class="config-help">
+    <h3><i class="fas fa-question-circle"></i> ¿Cómo obtener las credenciales?</h3>
+    <ol>
+        <li>Visita <a href="https://developer.paypal.com/dashboard" target="_blank">PayPal Developer Dashboard</a></li>
+        <li>Inicia sesión con tu cuenta de PayPal</li>
+        <li>Ve a "Apps & Credentials"</li>
+        <li>Crea una nueva app o selecciona una existente</li>
+        <li>Copia el Client ID y Client Secret</li>
+        <li>Configura el webhook URL: {{ request.host_url }}paypal/webhook</li>
+    </ol>
+</div>
+{% endblock %}

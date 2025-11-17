@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Pago con Banco Pichincha - GreenMarket Ecuador{% endblock %}
+
+{% block content %}
+<section class="payment-page">
+    <div class="container">
+        <h1><i class="fas fa-university"></i> Pago con Banco Pichincha</h1>
+        
+        <div class="payment-info-box">
+            <h2>Resumen del Pedido</h2>
+            <div class="order-summary">
+                <p><strong>Total a pagar:</strong> ${{ order_data.amount }}</p>
+                <p><strong>Moneda:</strong> {{ order_data.currency }}</p>
+            </div>
+        </div>
+
+        <div class="payment-instructions">
+            <h3><i class="fas fa-info-circle"></i> Instrucciones</h3>
+            <ol>
+                <li>Haz clic en el botón "Pagar con Banco Pichincha" a continuación</li>
+                <li>Serás redirigido a la pasarela segura del banco</li>
+                <li>Completa el pago siguiendo las instrucciones del banco</li>
+                <li>Serás redirigido de vuelta a nuestra tienda una vez completado el pago</li>
+            </ol>
+        </div>
+
+        <div class="payment-action">
+            <div class="banco-pichincha-button">
+                <p><strong>Merchant ID:</strong> {{ banco_config.merchant_id }}</p>
+                <p><i class="fas fa-shield-alt"></i> Pago seguro a través de Banco Pichincha</p>
+                
+                <div class="payment-note">
+                    <p><i class="fas fa-exclamation-triangle"></i> <strong>Integración Pendiente:</strong></p>
+                    <p>El administrador debe configurar completamente las credenciales de Banco Pichincha en el panel de administración.</p>
+                    <p>Una vez configurado, aquí se mostrará el botón de pago real del banco o un iframe con su formulario de pago seguro.</p>
+                    <p>El banco redirigirá automáticamente a la URL de callback después del pago.</p>
+                </div>
+
+                <div class="payment-placeholder">
+                    <div class="placeholder-box">
+                        <i class="fas fa-credit-card fa-3x"></i>
+                        <h3>Botón de Pago de Banco Pichincha</h3>
+                        <p>Este es el área donde se mostrará el botón de pago del banco.</p>
+                        <p><strong>Configuración requerida:</strong></p>
+                        <ul>
+                            <li>API URL del banco</li>
+                            <li>Merchant ID</li>
+                            <li>API Key y Secret configurados</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="payment-cancel">
+                    <a href="{{ url_for('checkout') }}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Volver al Checkout
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="security-info">
+            <p><i class="fas fa-lock"></i> Tus datos están protegidos con encriptación SSL</p>
+            <p><i class="fas fa-shield-alt"></i> Banco Pichincha garantiza la seguridad de tu transacción</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

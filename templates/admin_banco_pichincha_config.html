@@ -1,0 +1,93 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Configuración Banco Pichincha - Panel Admin{% endblock %}
+
+{% block admin_content %}
+<div class="admin-header">
+    <h1><i class="fas fa-university"></i> Configuración de Banco Pichincha</h1>
+    <a href="{{ url_for('admin_payments') }}" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Volver
+    </a>
+</div>
+
+<div class="config-info">
+    <p><i class="fas fa-info-circle"></i> Configura las credenciales del Botón de Pago de Banco Pichincha. Contacta al banco para obtener acceso a su pasarela de pagos.</p>
+</div>
+
+<div class="config-container">
+    <form method="POST" action="{{ url_for('admin_banco_pichincha_config') }}">
+        <div class="form-group">
+            <label for="api_type">Tipo de API <span class="required">*</span></label>
+            <select id="api_type" name="api_type" class="form-control" required>
+                <option value="REST" {% if config.api_type == 'REST' %}selected{% endif %}>REST</option>
+                <option value="SOAP" {% if config.api_type == 'SOAP' %}selected{% endif %}>SOAP</option>
+            </select>
+            <small>Selecciona el tipo de API proporcionado por el banco</small>
+        </div>
+
+        <div class="form-group">
+            <label for="api_url">URL de API <span class="required">*</span></label>
+            <input type="text" id="api_url" name="api_url" 
+                   value="{{ config.api_url or '' }}" 
+                   placeholder="https://secure.pagoseguro.pichincha.com/api/v1/" class="form-control" required>
+            <small>URL de la API del banco (proporcionada por Banco Pichincha)</small>
+        </div>
+
+        <div class="form-group">
+            <label for="merchant_id">Merchant ID <span class="required">*</span></label>
+            <input type="text" id="merchant_id" name="merchant_id" 
+                   value="{{ config.merchant_id or '' }}" 
+                   placeholder="Tu Merchant ID" class="form-control" required>
+            <small>ID de comercio proporcionado por el banco</small>
+        </div>
+
+        <div class="form-group">
+            <label for="api_key">API Key <span class="required">*</span></label>
+            <input type="text" id="api_key" name="api_key" 
+                   value="{{ config.api_key or '' }}" 
+                   placeholder="Tu API Key" class="form-control" required>
+            <small>Clave de API proporcionada por el banco</small>
+        </div>
+
+        <div class="form-group">
+            <label for="api_secret">API Secret <span class="required">*</span></label>
+            <input type="password" id="api_secret" name="api_secret" 
+                   value="{{ config.api_secret or '' }}" 
+                   placeholder="Tu API Secret" class="form-control" required>
+            <small>Mantén este valor en secreto</small>
+        </div>
+
+        <div class="form-group">
+            <label for="callback_url">Callback URL</label>
+            <input type="text" id="callback_url" name="callback_url" 
+                   value="{{ config.callback_url or '' }}" 
+                   placeholder="https://greenmarketecuador4.onrender.com/banco-pichincha/callback" class="form-control">
+            <small>URL para recibir confirmaciones de pago</small>
+        </div>
+
+        <div class="form-group">
+            <label class="checkbox-label">
+                <input type="checkbox" name="enabled" {% if config.enabled %}checked{% endif %}>
+                Habilitar Banco Pichincha como método de pago
+            </label>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-large">
+                <i class="fas fa-save"></i> Guardar Configuración
+            </button>
+        </div>
+    </form>
+</div>
+
+<div class="config-help">
+    <h3><i class="fas fa-question-circle"></i> ¿Cómo obtener las credenciales?</h3>
+    <ol>
+        <li>Contacta a Banco Pichincha para solicitar acceso al Botón de Pago</li>
+        <li>Completa el proceso de afiliación como comercio</li>
+        <li>Recibe tus credenciales (Merchant ID, API Key, API Secret)</li>
+        <li>Confirma el tipo de API (REST o SOAP)</li>
+        <li>Configura la URL de callback: {{ request.host_url }}banco-pichincha/callback</li>
+    </ol>
+</div>
+{% endblock %}
